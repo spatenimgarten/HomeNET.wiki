@@ -33,6 +33,25 @@ network={
 
 Danach kann der Server gestartet werden und ist unter mit `ssh pi@raspberrypi` erreichbar.
 
+## raspi-config
+Folgende Einstellungen werden mit dem Tool durchgeführt:
+
+ * 1 Change User Password -> ****N**-master
+ * 2 Network Options -> N1 Hostname -> homeNet
+
+Ab hier ist der Server per SSH unter `pi@homeNet` und dem neuen Passwort erreichbar.
+
+
+## Installation
+`
+$ sudo apt update
+$ sudo apt upgrade
+$ sudo apt install python3 python3-pip
+`
+ 
 
 ## 433 MHz
+`
+$ pip3 install rpi-rf
+` 
 https://github.com/milaq/rpi-rf
