@@ -17,25 +17,29 @@ Das Image wird von der [Rasbian Seite](https://www.raspberrypi.org/downloads/ras
 
 
 ### Linux
-  $ unzip 2018-03-13-raspbian-stretch-lite.zip
-  $ rm 2018-03-13-raspbian-stretch-lite.zip
-  $ sudo dd bs=4M if=2018-03-13-raspbian-stretch-lite.img of=/dev/mmcblk0 conv=fsync
-
+'
+$ unzip 2018-03-13-raspbian-stretch-lite.zip
+$ rm 2018-03-13-raspbian-stretch-lite.zip
+$ sudo dd bs=4M if=2018-03-13-raspbian-stretch-lite.img of=/dev/mmcblk0 conv=fsync
+'
 
 ## Grundinstallation
 Auf der Bootpartition wird eine leere Datei mit dem Name `ssh` erzeugt. Dadurch wird SSH direkt beim ersten Start aktiviert.
 
 Die WLAN Konfiguration wird in die Datei `wpa_supplicant.conf` geschrieben:
-
-  country=DE  #omit if US
-  ctrl_interface=DIR=/var/run/wpa_supplicant GROUP=netdev
-  update_config=1
-  network={
-         ssid="<SSID>"
-         psk="<PASSWORD>"
-         key_mgmt=WPA-PSK
-  }
+'
+country=DE  #omit if US
+ctrl_interface=DIR=/var/run/wpa_supplicant GROUP=netdev
+update_config=1
+network={
+       ssid="<SSID>"
+       psk="<PASSWORD>"
+       key_mgmt=WPA-PSK
+}
+'
 
 Danach kann der Server gestartet werden und ist unter mit `ssh pi@raspberrypi` erreichbar.
+
+
 ## 433 MHz
 https://github.com/milaq/rpi-rf
